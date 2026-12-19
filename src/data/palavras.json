@@ -1,0 +1,115 @@
+[
+  {
+    "id": "lugares",
+    "nome": "Lugares",
+    "emoji": "📍",
+    "palavras": [
+      "Hospital", "Elevador", "Cemitério", "Motel", "Aeroporto", "Praia", "Escola", "Igreja",
+      "Academia", "Supermercado", "Cinema", "Delegacia", "Zoológico", "Biblioteca", "Padaria",
+      "Estádio", "Circo", "Navio de cruzeiro", "Shopping", "Farmácia", "Rodoviária",
+      "Salão de beleza", "Parque de diversões", "Banco", "Presídio", "Sauna"
+    ]
+  },
+  {
+    "id": "comidas",
+    "nome": "Comidas e Bebidas",
+    "emoji": "🍕",
+    "palavras": [
+      "Pizza", "Feijoada", "Brigadeiro", "Coxinha", "Açaí", "Sushi", "Pão de queijo", "Churrasco",
+      "Caipirinha", "Café", "Pipoca", "Lasanha", "Pastel", "Tapioca", "Hambúrguer", "Sorvete",
+      "Moqueca", "Cerveja", "Guaraná", "Miojo", "Bolo de cenoura", "Strogonoff", "Cuscuz",
+      "Picolé", "Pamonha"
+    ]
+  },
+  {
+    "id": "profissoes",
+    "nome": "Profissões",
+    "emoji": "💼",
+    "palavras": [
+      "Médico", "Bombeiro", "Professor", "Palhaço", "Dentista", "Piloto de avião", "Policial",
+      "Advogado", "Chef de cozinha", "Astronauta", "Jardineiro", "Motorista de aplicativo",
+      "Influenciador", "Pedreiro", "Veterinário", "Garçom", "Detetive", "Cabeleireiro", "Mágico",
+      "Salva-vidas", "Juiz de futebol", "Padre", "Coveiro", "Carteiro", "Tatuador"
+    ]
+  },
+  {
+    "id": "objetos",
+    "nome": "Objetos do Dia a Dia",
+    "emoji": "🧦",
+    "palavras": [
+      "Guarda-chuva", "Escova de dentes", "Controle remoto", "Travesseiro", "Chave", "Carregador",
+      "Espelho", "Óculos", "Mochila", "Tesoura", "Vela", "Fone de ouvido", "Relógio",
+      "Garrafa térmica", "Chinelo", "Isqueiro", "Cadeado", "Ventilador", "Despertador",
+      "Panela de pressão", "Toalha", "Pente", "Prendedor de roupa", "Lanterna", "Cotonete"
+    ]
+  },
+  {
+    "id": "filmes",
+    "nome": "Filmes e Séries",
+    "emoji": "🎬",
+    "palavras": [
+      "Titanic", "Harry Potter", "Star Wars", "O Rei Leão", "Friends", "Stranger Things",
+      "Tropa de Elite", "Cidade de Deus", "Toy Story", "Matrix", "Jurassic Park", "Round 6",
+      "La Casa de Papel", "Procurando Nemo", "Shrek", "Vingadores", "Breaking Bad",
+      "Game of Thrones", "O Auto da Compadecida", "Frozen", "Chaves", "Ghost", "Os Simpsons",
+      "Homem-Aranha", "Velozes e Furiosos"
+    ]
+  },
+  {
+    "id": "animais",
+    "nome": "Animais",
+    "emoji": "🦁",
+    "palavras": [
+      "Pinguim", "Girafa", "Tubarão", "Capivara", "Bicho-preguiça", "Camaleão", "Papagaio",
+      "Elefante", "Polvo", "Morcego", "Tartaruga", "Canguru", "Coruja", "Barata", "Cavalo",
+      "Jacaré", "Formiga", "Golfinho", "Flamingo", "Mico-leão-dourado", "Abelha", "Cobra",
+      "Gato", "Lhama", "Vaca"
+    ]
+  },
+  {
+    "id": "esportes",
+    "nome": "Esportes e Lazer",
+    "emoji": "⚽",
+    "palavras": [
+      "Futebol", "Vôlei", "Surfe", "Xadrez", "Boliche", "Natação", "Skate", "Karaokê", "Capoeira",
+      "Pescaria", "Basquete", "Tênis", "Ciclismo", "Escalada", "Paraquedismo", "Sinuca",
+      "Videogame", "Acampamento", "Maratona", "Boxe", "Yoga", "Dominó", "Patinação", "Mergulho",
+      "Truco"
+    ]
+  },
+  {
+    "id": "personagens",
+    "nome": "Celebridades e Personagens",
+    "emoji": "⭐",
+    "palavras": [
+      "Pelé", "Xuxa", "Silvio Santos", "Neymar", "Anitta", "Ayrton Senna", "Faustão",
+      "Gisele Bündchen", "Mickey Mouse", "Batman", "Mônica", "Saci-Pererê", "Papai Noel",
+      "Chapolin", "Michael Jackson", "Albert Einstein", "Ronaldinho", "Ivete Sangalo",
+      "Tiradentes", "Pikachu", "Bob Esponja", "Cinderela", "Dom Pedro I", "Elvis Presley",
+      "Hulk"
+    ]
+  },
+  {
+    "id": "festas",
+    "nome": "Festas e Eventos",
+    "emoji": "🎉",
+    "palavras": [
+      "Carnaval", "Natal", "Réveillon", "Festa Junina", "Casamento", "Aniversário", "Halloween",
+      "Páscoa", "Chá de bebê", "Formatura", "Velório", "Despedida de solteiro", "Show de rock",
+      "Rave", "Dia dos Namorados", "Chá revelação", "Bodas de ouro", "Amigo secreto",
+      "Festa de 15 anos", "Micareta", "Oktoberfest", "Batizado", "Festa do pijama", "Baile funk",
+      "Copa do Mundo"
+    ]
+  },
+  {
+    "id": "brasilidades",
+    "nome": "Brasilidades",
+    "emoji": "🇧🇷",
+    "palavras": [
+      "Chinelo de dedo", "Samba", "Novela", "Pagode", "Forró", "Feira livre", "Bumba meu boi",
+      "Pix", "Gambiarra", "Cristo Redentor", "Amazônia", "Pantanal", "Saudade", "Fusca",
+      "Orelhão", "Maracanã", "Bossa nova", "Rede de dormir", "Kombi", "Funk", "Chimarrão",
+      "Cachaça", "Fila do banco", "Fofoca", "Mate gelado"
+    ]
+  }
+]
