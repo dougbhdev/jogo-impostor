@@ -64,6 +64,8 @@ export interface Partida {
   /** Número da votação atual (relevante no modo eliminação). */
   rodada: number;
   resultado: Resultado | null;
+  /** true ao voltar da votação: reabre a rodada direto na discussão, sem repetir as dicas. */
+  emDiscussao?: boolean;
 }
 
 export interface RegistroPartida {

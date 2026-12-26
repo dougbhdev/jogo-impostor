@@ -87,7 +87,7 @@ export function useGame() {
         : { ...p, revelacaoIndex: p.revelacaoIndex + 1 },
     ),
     irParaVotacao: comPartida((p) => ({ ...p, fase: 'votacao' })),
-    voltarParaRodada: comPartida((p) => ({ ...p, fase: 'rodada' })),
+    voltarParaDiscussao: comPartida((p) => ({ ...p, fase: 'rodada', emDiscussao: true })),
     eliminar: (id: number) => partida && atualizar(eliminarJogador(partida, id)),
     chutar: (acertou: boolean, chute?: string) => partida && atualizar(resolverChute(partida, acertou, chute)),
     proximaRodada: comPartida(proximaRodada),

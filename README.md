@@ -58,10 +58,10 @@ public/                       # manifest, ícone, sw.js
 ## Regras implementadas
 
 - **Impostores:** 1 (3–5 jogadores) ou até 2 (6+). Eles não sabem quem é o outro.
-- **Revelação:** "Passe o celular para X" → a carta só mostra o papel **enquanto o dedo segura**.
+- **Revelação:** "Passe o celular para X" → a carta só mostra o papel **enquanto o dedo segura a tela**, em qualquer ponto.
 - **Dicas:** jogador inicial sorteado, ordem em sentido horário (ordem de cadastro), 1–3 rodadas ou livre.
 - **Discussão:** cronômetro de 1/2/3/5 min ou sem limite, com pausa e +30s; bipe e vibração ao acabar.
-- **Votação aberta:** toque nos nomes para contar votos; empate bloqueia a eliminação.
+- **Votação aberta:** todos apontam, um toque em quem recebeu mais votos e outro para eliminar; em empate, volta à discussão.
 - **Desfecho:**
   - Inocente eliminado → impostor vence (*Rodada única*, padrão).
   - Impostor eliminado → **chute final**: o grupo valida (há conferência automática ignorando acentos).

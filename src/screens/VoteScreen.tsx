@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Button } from '../components/Button';
-import { Modal } from '../components/Modal';
 import { Screen } from '../components/Screen';
 import { vibrar } from '../lib/feedback';
 import { vivos } from '../lib/game';
@@ -14,23 +13,15 @@ interface Props {
 }
 
 /**
- * Votação aberta: o grupo aponta e alguém registra os votos tocando nos nomes.
- * Com um toque só já dá para marcar o escolhido; o contador ajuda em grupos grandes.
+ * Votação aberta: todos apontam ao mesmo tempo e alguém toca em quem recebeu mais votos.
+ * Escolher e confirmar são dois toques separados, então não precisa de outra confirmação.
  */
 export function VoteScreen({ partida, onEliminar, onVoltar, onSair }: Props) {
   const candidatos = vivos(partida);
-  const [votos, setVotos] = useState<Record<number, number>>({});
-  const [confirmar, setConfirmar] = useState(false);
-
-  const maximo = Math.max(0, ...Object.values(votos));
-  const lideres = candidatos.filter((j) => maximo > 0 && (votos[j.id] ?? 0) === maximo);
-  const escolhido = lideres.length === 1 ? lideres[0] : null;
-  const totalVotos = Object.values(votos).reduce((a, b) => a + b, 0);
-
-  const somar = (id: number, delta: number) => {
-    vibrar(8);
-    setVotos((v) => ({ ...v, [id]: Math.max(0, (v[id] ?? 0) + delta) }));
-  };
+  const [escolhidoId, setEscolhidoId] = useState<number | null>(null);
+  const escolhido = candidatos.find((j) => j.id === escolhidoId);
+  // Grupos grandes em duas colunas, para caber sem rolagem.
+  const emGrade = candidatos.length > 6;
 
   return (
     <Screen
@@ -38,97 +29,72 @@ export function VoteScreen({ partida, onEliminar, onVoltar, onSair }: Props) {
       onSair={onSair}
       acoes={
         <>
-          {lideres.length > 1 && (
-            <p className="text-center text-sm font-medium text-amber-300">
-              Empate entre {lideres.map((l) => l.nome).join(' e ')}. Desempatem ou votem de novo.
-            </p>
-          )}
-          <Button bloco variante="impostor" disabled={!escolhido} onClick={() => setConfirmar(true)}>
-            {escolhido ? `Eliminar ${escolhido.nome}` : 'Registre os votos'}
+          <Button
+            bloco
+            variante="impostor"
+            disabled={!escolhido}
+            onClick={() => {
+              if (!escolhido) return;
+              vibrar([40, 60, 120]);
+              onEliminar(escolhido.id);
+            }}
+          >
+            <span className="truncate">{escolhido ? `Eliminar ${escolhido.nome}` : 'Escolha um jogador'}</span>
           </Button>
-          <Button bloco variante="fantasma" tamanho="sm" onClick={onVoltar}>
-            Voltar para a discussão
+          <Button bloco variante="fantasma" tamanho="md" onClick={onVoltar}>
+            Deu empate? Voltar à discussão
           </Button>
         </>
       }
     >
       <div className="pt-2">
-        <h1 className="font-display text-3xl font-extrabold">Quem recebeu mais votos?</h1>
-        <p className="mt-1 text-zinc-400">
-          Contem até três e todos apontam. Toque no nome para somar um voto.
-        </p>
+        <h1 className="font-display text-3xl font-extrabold">Quem é o impostor?</h1>
+        <p className="mt-1 text-zinc-400">Apontem juntos e toque no mais votado.</p>
 
-        <ul className="mt-6 space-y-2">
+        <div
+          role="radiogroup"
+          aria-label="Jogador mais votado"
+          className={`mt-5 grid gap-2 ${emGrade ? 'grid-cols-2' : 'grid-cols-1'}`}
+        >
           {candidatos.map((j) => {
-            const v = votos[j.id] ?? 0;
-            const lider = escolhido?.id === j.id;
-            const largura = totalVotos ? (v / totalVotos) * 100 : 0;
+            const sel = j.id === escolhidoId;
             return (
-              <li key={j.id} className="flex items-stretch gap-2">
-                <button
-                  type="button"
-                  onClick={() => somar(j.id, 1)}
-                  className={`relative flex min-h-16 flex-1 items-center gap-3 overflow-hidden rounded-2xl px-4 text-left transition active:scale-[0.98] ${
-                    lider ? 'bg-rose-500/15 ring-2 ring-rose-400' : 'bg-white/[0.05] ring-1 ring-white/10 hover:bg-white/[0.08]'
-                  }`}
-                >
+              <button
+                key={j.id}
+                type="button"
+                role="radio"
+                aria-checked={sel}
+                onClick={() => {
+                  vibrar(8);
+                  setEscolhidoId(j.id);
+                }}
+                className={`flex min-w-0 items-center gap-2 rounded-2xl text-left transition active:scale-[0.98] ${
+                  emGrade ? 'min-h-12 px-3' : 'min-h-16 px-4'
+                } ${
+                  sel
+                    ? 'bg-rose-500/25 ring-2 ring-rose-400'
+                    : 'bg-white/[0.05] ring-1 ring-white/10 hover:bg-white/[0.08]'
+                }`}
+              >
+                <span className={`min-w-0 flex-1 truncate font-semibold ${emGrade ? 'text-base' : 'text-xl'}`}>
+                  {j.nome}
+                </span>
+                {/* Em duas colunas o espaço fica para o nome; a cor já marca a escolha. */}
+                {(sel || !emGrade) && (
                   <span
                     aria-hidden
-                    className={`absolute inset-y-0 left-0 transition-[width] duration-300 ${lider ? 'bg-rose-500/20' : 'bg-white/[0.06]'}`}
-                    style={{ width: `${largura}%` }}
-                  />
-                  <span className="relative flex-1 truncate text-lg font-semibold">{j.nome}</span>
-                  <span className="relative font-display text-3xl font-extrabold tabular-nums">{v}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => somar(j.id, -1)}
-                  disabled={v === 0}
-                  aria-label={`Tirar um voto de ${j.nome}`}
-                  className="grid w-12 shrink-0 place-items-center rounded-2xl bg-white/[0.04] text-2xl text-zinc-400 ring-1 ring-white/10 hover:text-white disabled:opacity-20"
-                >
-                  −
-                </button>
-              </li>
+                    className={`grid shrink-0 place-items-center rounded-full text-sm font-bold ${
+                      emGrade ? 'size-5' : 'size-7'
+                    } ${sel ? 'bg-rose-500 text-white' : 'ring-2 ring-white/15'}`}
+                  >
+                    {sel && '✓'}
+                  </span>
+                )}
+              </button>
             );
           })}
-        </ul>
-        {totalVotos > 0 && (
-          <button
-            type="button"
-            onClick={() => setVotos({})}
-            className="mt-4 text-sm text-zinc-500 underline-offset-4 hover:text-zinc-300 hover:underline"
-          >
-            Zerar votos
-          </button>
-        )}
+        </div>
       </div>
-
-      <Modal
-        aberto={confirmar && !!escolhido}
-        onFechar={() => setConfirmar(false)}
-        titulo={`Eliminar ${escolhido?.nome}?`}
-        acoes={
-          <>
-            <Button
-              bloco
-              variante="impostor"
-              onClick={() => {
-                if (!escolhido) return;
-                vibrar([40, 60, 120]);
-                onEliminar(escolhido.id);
-              }}
-            >
-              Revelar o papel
-            </Button>
-            <Button bloco variante="fantasma" tamanho="md" onClick={() => setConfirmar(false)}>
-              Cancelar
-            </Button>
-          </>
-        }
-      >
-        <p>O papel de {escolhido?.nome} será revelado para todos. Não tem volta!</p>
-      </Modal>
     </Screen>
   );
 }

@@ -68,7 +68,8 @@
 }
 
 /* Carta 3D da revelação */
-.carta { perspective: 1400px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.carta { perspective: 1400px; }
+.segurar-tela { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .carta-miolo {
   position: relative;
   height: 100%;

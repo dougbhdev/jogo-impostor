@@ -69,7 +69,7 @@ export default function App() {
             key={`${partida.id}-${partida.rodada}`}
             partida={partida}
             onEliminar={jogo.eliminar}
-            onVoltar={jogo.voltarParaRodada}
+            onVoltar={jogo.voltarParaDiscussao}
             onSair={pedirSaida}
           />
         );

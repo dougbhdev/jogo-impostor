@@ -140,7 +140,7 @@ export function resolverChute(p: Partida, acertou: boolean, chute?: string): Par
 
 /** Modo eliminação: volta para uma nova rodada de dicas com os sobreviventes. */
 export function proximaRodada(p: Partida): Partida {
-  return { ...p, fase: 'rodada', resultado: null, rodada: p.rodada + 1, inicianteId: pick(vivos(p)).id };
+  return { ...p, fase: 'rodada', emDiscussao: false, resultado: null, rodada: p.rodada + 1, inicianteId: pick(vivos(p)).id };
 }
 
 // ---------------------------------------------------------------- utilidades

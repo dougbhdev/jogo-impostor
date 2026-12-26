@@ -6,7 +6,7 @@ const passos = [
     icone: '🤫',
     titulo: 'Revelação secreta',
     texto:
-      'Passem o celular de mão em mão. Cada um segura a carta para ver seu papel: os inocentes veem a palavra secreta; o impostor só descobre que é o impostor (e, se ativado, a categoria).',
+      'Passem o celular de mão em mão. Cada um deixa o dedo na tela para ver seu papel e solta para esconder: os inocentes veem a palavra secreta; o impostor só descobre que é o impostor (e, se ativado, a categoria).',
   },
   {
     icone: '💬',

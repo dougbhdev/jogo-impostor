@@ -14,7 +14,7 @@ interface Props {
 }
 
 export function RoundScreen({ partida, onVotar, onSair }: Props) {
-  const [etapa, setEtapa] = useState<'dicas' | 'discussao'>('dicas');
+  const [etapa, setEtapa] = useState<'dicas' | 'discussao'>(partida.emDiscussao ? 'discussao' : 'dicas');
   const [rodadaDicas, setRodadaDicas] = useState(1);
   const ordem = ordemDasDicas(partida);
   const iniciante = ordem[0];
