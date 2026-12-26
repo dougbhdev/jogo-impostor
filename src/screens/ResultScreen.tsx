@@ -159,11 +159,12 @@ function JogoContinua({
 
 // ---------------------------------------------------------------- fim de jogo
 
-const TEXTO_MOTIVO: Record<Motivo, (nome: string) => string> = {
-  'inocente-eliminado': (n) => `${n} era inocente. O impostor enganou todo mundo!`,
+const TEXTO_MOTIVO: Record<Motivo, (nome: string, varios: boolean) => string> = {
+  'inocente-eliminado': (n, varios) =>
+    `${n} era inocente. ${varios ? 'Os impostores enganaram' : 'O impostor enganou'} todo mundo!`,
   'impostores-maioria': () => 'Sobraram impostores demais — não há mais como vencê-los.',
-  'impostor-acertou': (n) => `${n} foi descoberto, mas acertou a palavra secreta!`,
-  'impostor-errou': (n) => `${n} foi descoberto e errou a palavra secreta.`,
+  'impostor-acertou': (n) => `O grupo descobriu ${n}, mas o chute acertou a palavra secreta!`,
+  'impostor-errou': (n) => `O grupo descobriu ${n}, e o chute errou a palavra secreta.`,
 };
 
 function FimDeJogo({ partida, placar, onJogarNovamente, onConfigurar, onInicio }: Props) {
@@ -171,6 +172,7 @@ function FimDeJogo({ partida, placar, onJogarNovamente, onConfigurar, onInicio }
   if (r?.tipo !== 'fim') return null;
   const venceuImpostor = r.vencedor === 'impostores';
   const impostores = partida.jogadores.filter((j) => j.impostor);
+  const varios = impostores.length > 1;
   const vencedores = partida.jogadores.filter((j) => j.impostor === venceuImpostor);
   const pontos = venceuImpostor ? PONTOS_IMPOSTOR : PONTOS_INOCENTE;
   const categoria = categoriaPorId(partida.categoriaId);
@@ -193,59 +195,74 @@ function FimDeJogo({ partida, placar, onJogarNovamente, onConfigurar, onInicio }
         </>
       }
     >
-      <div
-        className={`-mx-5 animate-pop px-5 pt-8 pb-10 text-center ${
-          venceuImpostor
-            ? 'bg-[radial-gradient(ellipse_at_top,rgb(244_63_94/0.35),transparent_70%)]'
-            : 'bg-[radial-gradient(ellipse_at_top,rgb(16_185_129/0.35),transparent_70%)]'
-        }`}
-      >
-        <div className="text-7xl" aria-hidden>
-          {venceuImpostor ? '😈' : '🎉'}
-        </div>
-        <h1
-          className={`mt-3 font-display text-[clamp(2.5rem,13vw,4rem)] leading-[0.95] font-extrabold ${
-            venceuImpostor ? 'text-rose-400' : 'text-emerald-300'
+      <h1 className="sr-only">Fim de jogo</h1>
+      <div className="space-y-3 pt-2">
+        <section
+          className={`relative animate-pop overflow-hidden rounded-3xl bg-linear-to-br p-5 ${
+            venceuImpostor ? 'from-fuchsia-600 to-violet-800' : 'from-emerald-600 to-teal-800'
           }`}
         >
-          {venceuImpostor ? (impostores.length > 1 ? 'Impostores vencem!' : 'Impostor vence!') : 'Inocentes vencem!'}
-        </h1>
-        <p className="mx-auto mt-3 max-w-xs text-zinc-300">{TEXTO_MOTIVO[r.motivo](nomeDe(partida, r.eliminadoId))}</p>
-        {r.chute && <p className="mt-1 text-sm text-zinc-500">Chute: “{r.chute}”</p>}
-      </div>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-xs font-bold tracking-[0.18em] text-white/85 uppercase">Quem ganhou</h2>
+              <p className="mt-1 font-display text-4xl leading-none font-extrabold">
+                {venceuImpostor ? (varios ? 'Impostores' : 'Impostor') : 'Inocentes'}
+              </p>
+            </div>
+            <span className="text-5xl leading-none" aria-hidden>
+              🏆
+            </span>
+          </div>
+          <p className="mt-3 text-sm text-white/90">{TEXTO_MOTIVO[r.motivo](nomeDe(partida, r.eliminadoId), varios)}</p>
+          <p className="mt-2 text-sm break-words text-white/90">
+            <strong className="text-white">
+              +{pontos} pt{pontos > 1 ? 's' : ''}
+            </strong>{' '}
+            para {vencedores.map((j) => j.nome).join(', ')}
+          </p>
+        </section>
 
-      <div className="space-y-3">
+        <section className="relative animate-pop overflow-hidden rounded-3xl bg-linear-to-br from-rose-600 to-rose-900 p-5 [animation-delay:250ms]">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-xs font-bold tracking-[0.18em] text-white/85 uppercase">
+                {varios ? 'Os impostores eram' : 'O impostor era'}
+              </h2>
+              {impostores.map((j) => (
+                <p
+                  key={j.id}
+                  className={`mt-1 font-display leading-none font-extrabold break-words ${
+                    impostores.some((i) => i.nome.length > 10) ? 'text-2xl' : 'text-4xl'
+                  }`}
+                >
+                  {j.nome}
+                </p>
+              ))}
+            </div>
+            <span className="text-5xl leading-none" aria-hidden>
+              🕵️
+            </span>
+          </div>
+          {r.chute && <p className="mt-3 text-sm break-words text-white/90">Chute final: “{r.chute}”</p>}
+        </section>
+
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-2xl bg-white/[0.04] p-4 ring-1 ring-white/10">
-            <div className="text-xs font-bold tracking-wide text-zinc-500 uppercase">Palavra</div>
-            <div className="mt-1 font-display text-2xl leading-tight font-bold break-words">{partida.palavra}</div>
-            <div className="mt-1 text-xs text-zinc-500">
+          <div className="rounded-2xl bg-white/[0.04] p-3 ring-1 ring-white/10">
+            <div className="text-xs font-bold tracking-wide text-zinc-400 uppercase">Palavra</div>
+            <div className="mt-1 font-display text-xl leading-tight font-bold break-words">{partida.palavra}</div>
+            <div className="mt-1 text-xs text-zinc-400">
               {categoria?.emoji} {partida.categoriaNome}
             </div>
           </div>
-          <div className="rounded-2xl bg-rose-500/10 p-4 ring-1 ring-rose-500/25">
-            <div className="text-xs font-bold tracking-wide text-rose-300/70 uppercase">
-              Impostor{impostores.length > 1 ? 'es' : ''}
+          <div className="rounded-2xl bg-white/[0.04] p-3 ring-1 ring-white/10">
+            <div className="text-xs font-bold tracking-wide text-zinc-400 uppercase">Placar da noite</div>
+            <div className="mt-1 flex justify-between text-sm text-zinc-300">
+              Impostores <strong className="text-rose-400 tabular-nums">{placar.impostores}</strong>
             </div>
-            <div className="mt-1 font-display text-2xl leading-tight font-bold break-words">
-              {impostores.map((j) => j.nome).join(' e ')}
+            <div className="flex justify-between text-sm text-zinc-300">
+              Inocentes <strong className="text-emerald-300 tabular-nums">{placar.inocentes}</strong>
             </div>
           </div>
-        </div>
-
-        <div className="rounded-2xl bg-white/[0.04] p-4 ring-1 ring-white/10">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wide text-zinc-500 uppercase">Placar da noite</span>
-            <span className="font-display text-lg font-bold tabular-nums">
-              <span className="text-rose-400">{placar.impostores}</span>
-              <span className="mx-2 text-zinc-600">×</span>
-              <span className="text-emerald-300">{placar.inocentes}</span>
-            </span>
-          </div>
-          <p className="mt-2 text-sm text-zinc-400">
-            <span className="font-semibold text-zinc-200">+{pontos} pt{pontos > 1 ? 's' : ''}</span> para{' '}
-            {vencedores.map((j) => j.nome).join(', ')}
-          </p>
         </div>
       </div>
     </Screen>
